@@ -51,5 +51,30 @@ export const projects = [
       'Implements training and inference without relying on a machine-learning framework.',
     ],
   },
-
+  {
+    slug: 'smartgate',
+    name: 'SmartGate',
+    stack: 'Python · Julia · Gurobi · TypeScript',
+    github: 'https://github.com/anshm42/F26-Airport-Challenge',
+    impact:
+      'A dynamic airport gate-assignment system that replays a synthetic 1,200-flight day at Toronto Pearson and reassigns gates as delays, early arrivals, outages, and diversions occur.',
+    details: [
+      'Streams flight updates to a Julia/Gurobi optimization matcher over a webhook API, which returns gate assignments and moves.',
+      'Includes a seeded scenario generator, a replay control server with run records, and a one-command local demo.',
+      'Provides an operator gate timeline and a passenger gate board as web frontends.',
+    ],
+  },
+  {
+    slug: 'translatify',
+    name: 'Translatify',
+    stack: 'Electron · React · TypeScript · Spotify API · DeepL API',
+    github: 'https://github.com/anshm42/translatify',
+    impact:
+      'A desktop companion for learning languages through music. It follows the track playing in Spotify and shows time-synced lyrics translated line by line in a karaoke-style view.',
+    details: [
+      'Authenticates with Spotify using the PKCE flow and polls playback position to keep lyrics in sync.',
+      'Fetches synced lyrics from LRCLIB and batch-translates them with DeepL into a user-selected language.',
+      'Caches lyrics and translations locally, with a typed IPC contract between the Electron main process and React renderer.',
+    ],
+  },
 ] as const;
