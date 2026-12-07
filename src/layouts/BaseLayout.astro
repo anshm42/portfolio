@@ -101,5 +101,56 @@ const links = [
 
       setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
     </script>
+
+    <script>
+      const root = document.documentElement;
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (matchMedia('(pointer: fine)').matches) {
+        addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          root.classList.add('has-cursor');
+          root.style.setProperty('--mx', `${e.clientX}px`);
+          root.style.setProperty('--my', `${e.clientY}px`);
+        });
+        root.addEventListener('pointerleave', () => root.classList.remove('has-cursor'));
+      }
+
+      // text scramble: resolves on load, keeps scrambling while the heading is hovered
+      const heading = document.querySelector<HTMLElement>('main h1');
+      if (heading && !still) {
+        const glyphs = '!<>-_\\/[]{}=+*^?#01';
+        const target = heading.textContent ?? '';
+        const rand = () => glyphs[Math.floor(Math.random() * glyphs.length)];
+        let frame = 0;
+        let hovering = false;
+
+        const run = (resolveMs: number) => {
+          cancelAnimationFrame(frame);
+          const start = performance.now();
+          let last = 0;
+          const step = (now: number) => {
+            if (now - last >= 45) {
+              last = now;
+              const t = (now - start) / resolveMs;
+              heading.textContent = [...target]
+                .map((ch, i) => {
+                  const scrambled = hovering ? Math.random() < 0.5 : t < (i + 1) / target.length;
+                  return ch === ' ' || !scrambled ? ch : rand();
+                })
+                .join('');
+            }
+            if (hovering || now - start < resolveMs) frame = requestAnimationFrame(step);
+            else heading.textContent = target;
+          };
+          frame = requestAnimationFrame(step);
+        };
+
+        heading.setAttribute('aria-label', target);
+        run(700);
+        heading.addEventListener('pointerenter', () => { hovering = true; run(350); });
+        heading.addEventListener('pointerleave', () => { hovering = false; run(350); });
+      }
+    </script>
   </body>
 </html>

@@ -1,4 +1,4 @@
-@layer reset, base, document, responsive;
+@layer reset, base, document, effects, responsive;
 
 @layer reset {
   *, *::before, *::after { box-sizing: border-box; }
@@ -86,7 +86,7 @@
   .markdown > header { margin-bottom: 2.75rem; }
   .markdown section { margin-block: 2.75rem; }
   .markdown h1, .markdown h2 { line-height: 1.5; }
-  .markdown h1 { margin-bottom: .8rem; font-size: 1.12rem; font-weight: 600; }
+  .markdown h1 { margin-bottom: .8rem; font-family: Helvetica, 'Helvetica Neue', Arial, sans-serif; font-size: 1.6rem; font-weight: 600; }
   .markdown h2 { margin-block: 2.75rem .8rem; font-size: .95rem; font-weight: 600; }
   .markdown p { max-width: 41rem; margin-block: .7rem; }
   .markdown code { padding: .12rem .35rem; border-radius: 3px; background: var(--code); color: var(--string); font-family: var(--mono); font-size: .78rem; }
@@ -146,6 +146,28 @@
   .site-footer svg { width: .8rem; height: .8rem; flex: none; }
 }
 
+@layer effects {
+  /* grid lines light up around the cursor */
+  .has-cursor body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--accent) 45%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--accent) 45%, transparent) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(circle 200px at var(--mx, -999px) var(--my, -999px), #000, transparent);
+  }
+
+  .home-projects > li, .project-entry { transition: transform 200ms ease, background-color 200ms ease; }
+  .home-projects > li:hover { transform: translateX(.3rem); }
+  .project-entry:hover { background: var(--accent-soft); }
+  nav a, .site-footer a { transition: color 160ms ease, transform 160ms ease; }
+  nav a:hover, .site-footer a:hover { transform: translateY(-1px); }
+}
+
 @layer responsive {
   @media (max-width: 1000px) {
     .song-embeds { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
@@ -164,6 +186,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    .home-projects > li:hover, nav a:hover, .site-footer a:hover { transform: none; }
     *, *::before, *::after { transition-duration: .01ms !important; }
   }
 }
