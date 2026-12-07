@@ -94,18 +94,9 @@ const links = [
     </script>
 
     <script>
-      const root = document.documentElement;
       const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      if (matchMedia('(pointer: fine)').matches) {
-        addEventListener('pointermove', (e) => {
-          if (e.pointerType !== 'mouse') return;
-          root.classList.add('has-cursor');
-          root.style.setProperty('--mx', `${e.clientX}px`);
-          root.style.setProperty('--my', `${e.clientY}px`);
-        });
-        root.addEventListener('pointerleave', () => root.classList.remove('has-cursor'));
-      }
+      if (matchMedia('(pointer: fine)').matches && !still) import('../scripts/gravity-grid');
 
       // text scramble: resolves on load, keeps scrambling while the heading is hovered
       const heading = document.querySelector<HTMLElement>('main h1');
