@@ -142,8 +142,9 @@
 
   .site-footer { padding-block: 1rem 2rem; color: var(--muted); font-family: var(--mono); font-size: .6rem; }
   .site-footer div { display: flex; gap: 1rem; margin-bottom: .35rem; }
-  .site-footer a { display: inline-flex; align-items: center; gap: .35rem; }
-  .site-footer svg { width: .8rem; height: .8rem; flex: none; }
+  .contact-links { display: flex; flex-direction: column; gap: .6rem; align-items: flex-start; font-family: var(--mono); font-size: .75rem; }
+  .site-footer a, .contact-links a { display: inline-flex; align-items: center; gap: .35rem; }
+  .site-footer svg, .contact-links svg { width: .8rem; height: .8rem; flex: none; }
 }
 
 @layer effects {

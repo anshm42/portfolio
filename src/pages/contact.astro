@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactLinks from '../components/ContactLinks.astro';
+---
+
+<BaseLayout title="contact · ansh maru" description="say hi!">
+  <article class="markdown page">
+    <header>
+      <h1>say hi!</h1>
+      <p>Email's usually the quickest way to get me, but I'd love to hear from you anywhere below.</p>
+    </header>
+
+    <div class="contact-links">
+      <ContactLinks detail />
+    </div>
+  </article>
+</BaseLayout>
